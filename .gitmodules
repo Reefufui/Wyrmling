@@ -4,3 +4,6 @@
 [submodule "external/LiteMath"]
 	path = external/LiteMath
 	url = https://github.com/msu-graphics-group/LiteMath.git
+[submodule "external/spdlog"]
+	path = external/spdlog
+	url = https://github.com/gabime/spdlog.git
