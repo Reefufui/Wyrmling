@@ -1,6 +1,9 @@
 #pragma once
 
+#include <vulkan/vulkan_raii.hpp>
+
 #include <memory>
+#include <span>
 
 struct GLFWwindow;
 
@@ -15,6 +18,9 @@ public:
   GlfwContext &operator=(const GlfwContext &) = delete;
   ~GlfwContext();
 
+  [[nodiscard]] std::span<const char *const>
+  required_instance_extensions() const;
+
   void poll_events() const;
 
 private:
@@ -28,6 +34,9 @@ public:
   Window(const Window &) = delete;
   Window &operator=(Window &&) = delete;
   Window &operator=(const Window &) = delete;
+
+  [[nodiscard]] vk::raii::SurfaceKHR
+  create_surface(const vk::raii::Instance &instance) const;
 
   [[nodiscard]] bool should_close() const;
 
